@@ -11,7 +11,7 @@ def generar_contraseña(longitud=12, simbolos=True):
 
     caracteres = letras + numeros + chars_simbolos
 
-    # Garantizar complejidad mínima
+    
     contraseña = [
         secrets.choice(string.ascii_uppercase),
         secrets.choice(string.ascii_lowercase),
@@ -21,10 +21,10 @@ def generar_contraseña(longitud=12, simbolos=True):
     if simbolos:
         contraseña.append(secrets.choice(string.punctuation))
 
-    # Rellenar el resto
+    
     contraseña += [secrets.choice(caracteres) for _ in range(longitud - len(contraseña))]
 
-    # Mezclar de forma segura
+    
     secrets.SystemRandom().shuffle(contraseña)
 
     return ''.join(contraseña)
@@ -57,3 +57,4 @@ if __name__ == "__main__":
     print("\nContraseña generada:")
     print(pwd)
     print("Fortaleza:", evaluar_fortaleza(pwd))
+
